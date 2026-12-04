@@ -123,8 +123,13 @@ problem.
 
 ## A Test Worth Keeping
 
-- Fails for one reason, with a message saying what broke, and was seen failing before the code made it
-  pass (a test written green proves nothing)
+- Was seen failing before the code made it pass (a test written green proves nothing), and every
+  failure message says what broke
+- May check several results of one action, as long as each check is independent of the others. What
+  hurts is a long dependency chain, where step 6 fails because step 2 left the wrong state. Don't
+  fix that by repeating the same actions in many small tests. Split the chain with setup helpers
+  that put each test straight into the state it starts from. (A browser journey is a chain by
+  design, which is why there are few of them.)
 - Describes behaviour, not implementation, so it survives a refactor
 - Independent and deterministic: any order, any run, no shared mutable state, no sleeps
 - No skipped tests and no assertion that cannot fail (`toBeDefined()`, `assert true`)
