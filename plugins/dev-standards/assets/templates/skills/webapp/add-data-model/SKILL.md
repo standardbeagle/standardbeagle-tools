@@ -159,17 +159,15 @@ Test the repository against a real (test) database.
 - Test CRUD operations produce the expected rows
 - Test unique constraint violations return the correct error
 - Test cascading behavior (deletes, updates on related entities)
-- Clean up test data between tests -- each test is independent
+- Each test is independent: it creates its own rows through a helper (or its own tenant), so tests run in parallel without a reset; read-only tests share one seed
 - Use realistic data, not placeholders
 
-## Step 7 -- Write E2E Tests
+## Step 7 -- End-to-End Coverage
 
-If the entity is exposed through an API or UI, add end-to-end tests using `{{e2e_framework}}`:
-
-- Create an entity through the normal user flow (API call or form submission)
-- Verify the entity appears in listings or detail views
-- Update the entity and verify changes persist
-- Delete the entity and verify it is removed (or soft-deleted)
+If the entity is exposed through an API, prove create, read, update and delete end to end through the
+API as each role that may (and may not) do them; that is fast enough to cover every case. If it is also
+exposed in the UI, add its happy path as steps in an existing `{{e2e_framework}}` browser journey; do not
+write a browser test per operation.
 
 ## Step 8 -- Integration Checklist
 
@@ -185,6 +183,6 @@ Before considering the entity complete:
 - [ ] Business rules (state transitions, computed fields) are in pure functions
 - [ ] Unit tests cover all validation rules and business logic without mocks
 - [ ] Integration tests verify repository operations against a real database
-- [ ] E2E tests cover the user flow for creating/reading/updating the entity
+- [ ] CRUD is proven through the API per role; a browser journey covers the UI happy path if there is one
 - [ ] Timestamps, audit fields, and soft-delete follow project conventions
 - [ ] No debug statements, no commented-out code, no placeholder data in tests

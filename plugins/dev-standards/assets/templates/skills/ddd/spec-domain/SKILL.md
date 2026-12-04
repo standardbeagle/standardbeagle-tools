@@ -203,9 +203,9 @@ Define the testing approach for this domain:
 - Optimistic concurrency conflict detection
 - Event publishing after persistence
 
-### E2E Tests (user journey)
-- Complete user flows that exercise domain logic
-- Smoke test for core journey at highest fidelity
+### End-to-End Tests
+- Domain rules and refusals through the API as each role (no browser; grind the cases here)
+- A few long browser journeys through the core happy paths at highest fidelity
 ```
 
 ## Step 8 -- Output Files

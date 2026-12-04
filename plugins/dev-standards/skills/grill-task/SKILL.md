@@ -249,9 +249,10 @@ planning_quality_review:
       - "No abstractions with only one consumer"
       - "No generic interfaces for a single implementation"
       - "No 'extensible' or 'configurable' additions not driven by current needs"
-      - "No horizontal-layer planning; only vertical slices"
+      - "Vertical slices by default; a layer built first only where it is declarative/generated or repeated, and proven on its own"
     fail_if:
       - "Plans to build frameworks instead of solutions"
+      - "Builds speculative layers with nothing proven end to end until the last one lands"
       - "Adds parameterization for hypothetical future cases"
       - "Introduces classes/modules that don't simplify the immediate change"
 

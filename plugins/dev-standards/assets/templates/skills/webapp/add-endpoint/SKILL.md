@@ -123,13 +123,12 @@ Test the endpoint through the HTTP layer, verifying:
 - Mock external services at the boundary using replay proxies when available
 - Each test should be independent -- no shared mutable state between tests
 
-## Step 6 -- Write E2E Tests
+## Step 6 -- End-to-End Coverage
 
-Add end-to-end tests using `{{e2e_framework}}` that validate the user-facing flow that triggers this endpoint:
-
-- Navigate to the relevant page or trigger the relevant action
-- Verify the endpoint is called and the UI reflects the result
-- Test the error state (network failure, validation error) from the user's perspective
+An endpoint's rules are proven end to end without a browser: the integration tests above call it through
+the real stack as each role, and grind through its cases. Add a browser step only if a user-facing
+journey newly reaches this endpoint, and then as a step in an existing `{{e2e_framework}}` journey, not
+a new browser test. Error states the user sees are covered by component tests.
 
 ## Step 7 -- Integration Checklist
 
@@ -142,6 +141,6 @@ Before considering the endpoint complete:
 - [ ] Auth checks are applied consistently with existing endpoints
 - [ ] Unit tests cover all business logic branches without mocks
 - [ ] Integration tests cover HTTP behavior (status codes, response shapes, auth)
-- [ ] E2E test covers the user flow that exercises this endpoint
+- [ ] Every rule is proven through the API as each role; a browser journey reaches it if a user flow does
 - [ ] Error responses follow the project's existing error format
 - [ ] No debug statements, no commented-out code, no placeholder data in tests

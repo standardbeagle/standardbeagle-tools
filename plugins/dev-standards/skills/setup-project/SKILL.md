@@ -147,7 +147,7 @@ Detected:
 
 詢問用戶是否需要強制嚴格 TDD 紀律：
 
-- **strict** -- RED/GREEN/REFACTOR cycle enforced, vertical slices required, test distribution targets
+- **strict** -- RED/GREEN/REFACTOR cycle enforced, vertical slices by default (a layer first only where declarative or repeated), test distribution targets
 - **standard** -- Testing required but TDD cycle not strictly enforced
 - **minimal** -- Tests recommended but not mandatory (scripts, prototypes)
 

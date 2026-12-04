@@ -6,7 +6,7 @@ description: This skill should be used when the user asks to "implement a featur
 
 # Implement Vertical Slice (TDD)
 
-Implement a feature as a complete vertical slice using strict RED/GREEN/REFACTOR discipline. Each slice delivers working functionality through all layers — not a horizontal layer across features.
+Implement a feature as a complete vertical slice using strict RED/GREEN/REFACTOR discipline. Each slice delivers working functionality through the layers it needs, standing on any layer the project deliberately built whole first.
 
 ## Pre-Flight Checks
 
@@ -18,30 +18,32 @@ Before writing any code:
 4. Identify which layers this slice touches (validation, logic, data, API, UI)
 5. Verify the feature is small enough for one vertical slice (if not, split first)
 
-## Step 1 -- Write the Smoke Test (RED)
+## Step 1 -- Extend or Write the Journey Test (RED)
 
-Write one end-to-end smoke test for the core user journey at HIGHEST fidelity.
+The slice's user journey is proven by one browser (or full-stack) journey test at the highest fidelity.
+Browser journeys are few and long, so first look for an existing journey this slice extends; add its
+steps there. Write a new journey only for a new headline journey.
 
-### Smoke Test Rules
+### Journey Test Rules
 
-- Full e2e — real UI (if applicable), real backend, real database
-- NO mocks, stubs, or simulations
-- Test the complete user journey from entry to exit
-- Run it — it MUST FAIL (RED) because the feature doesn't exist yet
+- Real UI (if applicable), real backend, real database; external APIs replay
+- Supporting data is arranged by test helpers (API or SQL), never by clicking through the app; sign in
+  by token except in the test of sign-in itself
+- The happy path only: rules, validations and edge cases are proven below the browser (Step 3)
+- Run it — the new steps MUST FAIL (RED) because the feature doesn't exist yet
 
 ```
-# Example: "User can create a post"
-test("user creates a post and sees it in the list"):
+# Example: "User can create a post", added to the authoring journey
+  ...
   navigate to /posts/new
   fill in title and body
   click submit
-  assert redirected to /posts
-  assert new post appears in list
+  assert the new post appears in the list
 ```
 
 Run with: `{{e2e_framework}}`
 
-Commit: `RED: Smoke test for [feature]`
+Commit: `RED: Journey steps for [feature]`
 
 ## Step 2 -- Identify the Thinnest Slice
 
@@ -60,7 +62,7 @@ Example for "User can create a post":
   5. Success redirects to post list (navigation)
 ```
 
-Each behavior becomes one TDD cycle. Order matters — build from the inside out, but always as a vertical slice (not all validation first, then all data, then all API).
+Each behavior becomes one TDD cycle. Order matters — build from the inside out, within the slice (not all validation for every feature first, then all data, then all API). Where the project builds a layer whole first (a schema-plus-metadata backend, generic components; see `tdd.md`), the slice uses that layer rather than rebuilding it.
 
 ## Step 3 -- RED/GREEN/REFACTOR Each Behavior
 
@@ -73,7 +75,8 @@ Write the simplest test that describes the next behavior. Run it. Confirm RED.
 - Unit test for pure logic (validation, transformation, calculation)
 - Integration test for data layer (real database, no mocks)
 - API test for endpoint (HTTP request/response)
-- Test at the RIGHT level — don't use e2e for logic testing
+- Test at the RIGHT level — the cheapest kind that can fail for the right reason; never the browser for logic, rules or validation cases
+- Prefer a type, constraint or declarative rule that makes the wrong state impossible over a test for it
 
 Commit: `RED: Test for [behavior]`
 
@@ -103,20 +106,20 @@ Commit: `REFACTOR: [what changed]`
 
 Move to the next behavior. Continue until all behaviors are GREEN.
 
-## Step 4 -- Verify the Smoke Test (GREEN)
+## Step 4 -- Verify the Journey Test (GREEN)
 
-The smoke test from Step 1 should now pass. If not:
+The journey steps from Step 1 should now pass. If not:
 
-1. Identify what's missing (the smoke test tells you)
+1. Identify what's missing (the journey test tells you)
 2. Write a RED test for the missing behavior
 3. Implement GREEN
-4. Repeat until the smoke test is GREEN
+4. Repeat until the journey test is GREEN
 
-Commit: `GREEN: Smoke test passes — [feature] complete`
+Commit: `GREEN: Journey passes — [feature] complete`
 
 ## Step 5 -- Edge Cases and Error Paths
 
-Add tests for edge cases and error paths. Each follows the RED/GREEN cycle:
+Add tests for edge cases and error paths, below the browser: unit tests for pure logic, end-to-end API (or CLI) tests for rules, permissions and refusals. Each follows the RED/GREEN cycle:
 
 ### Edge Cases to Cover
 
@@ -152,7 +155,7 @@ If distribution is off, add tests for the underrepresented tier.
 
 Before considering the slice complete:
 
-- [ ] Smoke test passes at full e2e fidelity
+- [ ] Journey test passes at full fidelity
 - [ ] Every test was seen RED before GREEN
 - [ ] All tests pass (unit + integration + e2e)
 - [ ] Test distribution is on target
@@ -166,7 +169,9 @@ Before considering the slice complete:
 ## Anti-Patterns to Reject
 
 - Writing all tests first, then all implementation (batch TDD is not TDD)
-- Building all database models, then all APIs, then all UI (horizontal layers)
+- Building every model, then every API, then every UI with nothing proven until the end (unproven speculative layers)
+- Grinding cases through the browser (every validation, every grid configuration)
+- Setting up test data by clicking through the UI
 - Skipping RED verification ("I know the test will fail")
 - Writing more than minimum GREEN ("while I'm here...")
 - Refactoring while RED ("I'll fix it after this test passes")

@@ -119,21 +119,18 @@ Test the page component's rendering behavior:
 - Assert on user-visible output, not implementation details
 - Test responsive behavior if the page adapts to viewport size
 
-## Step 7 -- Write E2E Tests
+## Step 7 -- Add the Page to a Browser Journey
 
-Add end-to-end tests using `{{e2e_framework}}` that validate the full user flow:
+Browser tests are few and long. Add this page's happy path as steps in the existing journey that
+reaches it (or start a new journey only if this page opens a new headline journey), using
+`{{e2e_framework}}`:
 
-- Navigate to the page via the expected path (link, URL, menu)
-- Verify the page loads with correct content
-- Exercise key interactions (click, form submit, filter, sort)
-- Verify navigation to/from the page works correctly
-- Test with realistic data volumes
+- Reach the page the way a person does (link, menu) and verify it shows the right content
+- Exercise its JS-heavy interactions (inline editing, drag, filters that run in the browser)
+- Arrange the data the journey needs with test helpers (API or SQL), never through the UI; sign in by token
 
-### E2E Edge Cases
-
-- Test the page with an empty data set
-- Test unauthorized access (if the page is protected)
-- Test deep-link / direct URL access
+Empty sets, unauthorized access and deep links are proven below the browser: component tests for the
+empty state, API tests per role for access, a route test for deep links.
 
 ## Step 8 -- Integration Checklist
 
@@ -147,6 +144,6 @@ Before considering the page complete:
 - [ ] Authentication and authorization are applied if required
 - [ ] Unit tests cover all pure display logic without mocks
 - [ ] Component tests verify rendering in each state
-- [ ] E2E tests cover the primary user flow through this page
+- [ ] A browser journey passes through this page's primary flow
 - [ ] Accessibility basics are met (semantic HTML, ARIA, keyboard nav)
 - [ ] No debug statements, no commented-out code, no placeholder data in tests

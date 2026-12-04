@@ -16,7 +16,7 @@ Break a plan into independently-grabbable **Dart tasks** using vertical slices (
 Work from what's in the conversation. If the user passes a plan/PRD reference (path or Dart task id), read it fully.
 
 ### 2. Draft vertical slices
-Each slice is a **tracer bullet** — a thin path cutting through ALL layers end-to-end (schema, API, UI, tests), NOT a horizontal slice of one layer.
+By default each slice is a **tracer bullet** — a thin path cutting through the layers it needs end-to-end (schema, API, UI, tests). The exception is a layer that is declarative or generated and that everything stands on (a schema-plus-metadata backend), or a shape many features repeat (one generic grid or form): that layer is its own slice, built whole first and proven on its own (e.g. tests per role against the real stack). Never an unproven speculative layer.
 - Each slice delivers a narrow but COMPLETE path; a completed slice is demoable/verifiable on its own.
 - Prefer many thin slices over few thick ones.
 - Mark each slice **AFK** (implementable + mergeable with no human interaction) or **HITL** (needs an architectural decision or design review). Prefer AFK where possible.

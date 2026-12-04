@@ -126,11 +126,17 @@ For significant architectural decisions:
 - Attack surface: [input validation, injection prevention]
 
 ## Testing Strategy
-| Tier | What to Test | Approach |
+First, what the design makes impossible (types, constraints, declarative rules): it needs no test.
+
+| Kind | What it proves | Approach |
 |------|-------------|----------|
-| Unit | Pure logic, validation, transformations | Direct function calls, no mocks |
-| Integration | Data access, external service calls | Real database, replay proxies |
-| E2E | User-facing behavior | Full stack, highest fidelity |
+| Unit | Pure logic, validation, transformations | Direct function calls, no mocks, many cases |
+| End to end, no browser | Rules, permissions, refusals, data access | Real stack through the API as each role, replay proxies for external APIs |
+| Browser journey | Headline happy paths, JS-heavy interactions | A few long journeys; data arranged by helpers, never through the UI |
+| Visual check | The screen matches its design | Once per screen |
+
+Name the shared seed and the test helpers. State speed as a design (shared seed, helpers, parallel),
+not as a time budget whose overrun is a defect.
 
 ## Open Questions
 [Anything unresolved that needs input before implementation]
@@ -175,7 +181,7 @@ User Input -> API Handler -> Service -> Repository -> Database
 ## Implementation Plan
 
 ### Vertical Slices
-[Break the feature into vertical slices — each delivers working functionality]
+[Break the feature into slices — each delivers working functionality. Vertical by default; a layer built whole first where it is declarative or generated, or repeats across features (see `tdd.md`)]
 
 | Slice | Scope | Dependencies |
 |-------|-------|-------------|
@@ -298,7 +304,7 @@ docs/decisions/ADR-NNN-<slug>.md              — Architecture Decision Record
 - [ ] User stories referenced
 - [ ] Components affected identified
 - [ ] Data flow documented end-to-end
-- [ ] Vertical slices planned (not horizontal layers)
+- [ ] Slices planned; any layer built first is named, with why and how it is proven on its own
 - [ ] TDD approach defined per slice
 - [ ] API and database changes specified
 - [ ] Rollback plan defined

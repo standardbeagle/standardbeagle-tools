@@ -28,13 +28,16 @@ Evaluate code with deterministic, procedural tooling as early and as much as pos
 - Prefer a procedural check (a type, an assertion, a lint rule, a code-intelligence lookup) over a human or LLM read whenever one can answer the question — it is faster and cannot rationalise.
 - Wire these as fast machine-checked gates so signal arrives without spending attention on reading.
 
-## 3. Fast and extensive testing — a speed-gated hierarchy
+## 3. Fast and extensive testing — by design, not by budget
 
-Test extensively *and* fast by using a hierarchy and paying for isolation only where it buys speed.
+Test extensively *and* fast by putting each check in the cheapest kind of test that can fail for the right reason.
 
-- **Hierarchy**: unit (milliseconds, pure logic, no mocks) → integration (boundary mocks) → e2e (critical paths through the real stack). Push coverage down the pyramid; the cheapest level that can prove a fact owns it.
-- **Isolation for speed**: mock only at system boundaries; use cassettes / replay proxies for external APIs and snapshots for stable outputs so slow dependencies run at memory speed. Re-record on contract change.
-- **Speed-gated scope**: a subtask/slice validates with the SCOPED tests it touches — it does NOT run the whole suite — *provided* the full suite runs as a hard release gate before production. Balance fast slice iteration against a pre-release full-suite gate to cut time-to-production without shipping unproven code.
-- A slow test is app or test debt: fix the app, fix the test strategy, or move the check down the hierarchy — never skip it. Selected-scope tests pass before commit; the full suite passes before release.
+- **Provable first**: what a type, a constraint or a declarative rule makes impossible needs no test. Pure functions with a thin effect shell make the rest testable without mocks.
+- **Each kind plays to its strength**: unit (milliseconds, pure logic, thousands of cases) → end to end without a browser (rules, permissions, refusals through the real stack, as each role) → a few long browser journeys (whole happy paths, JS-heavy interactions). Edge cases grind below the browser.
+- **Isolation for speed**: mock only at system boundaries; replay proxies for external APIs. Shared read-only seed data, and helpers that arrange a case in one call, isolated enough to run in parallel with no per-test reset. Never set up data through the browser.
+- **Speed-gated scope**: a subtask/slice validates with the SCOPED tests it touches — it does NOT run the whole suite — *provided* the full suite runs as a hard release gate before production.
+- **A slow test is a design problem**: compare it with what the binding resource (usually the browser and memory, rarely the database) can do; ten times below that means a per-test cost to remove (resets, UI setup, sign-ins, serial runs). Never tune around it, skip it, or restate a time budget from a measured wall.
 
-See `dev-standards:testing.md` (mocks, replay, e2e) and `tdd.md`.
+**These are process standards, not product requirements.** Do not copy them into a product spec as rules whose overrun is a defect (a suite time budget, a runner, a test count). A spec states which kind of test proves each rule and the design that keeps the suite fast; how fast is the team's concern. Turning process standards into spec rules has made projects take several times longer than they should.
+
+See `dev-standards:testing.md` (kinds of test, fast by design, replay) and `tdd.md`.
