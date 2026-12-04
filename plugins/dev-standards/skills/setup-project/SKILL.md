@@ -374,6 +374,12 @@ TDD 紀律與技能映射：
 
 {{project_type}} / {{architecture_style}} / {{deployment_target}}
 
+## Goal
+
+Domain-driven design through the shortest spec → implement → verify loop that keeps its fidelity: the
+domain model is the spec's language, invariants are made provable where the design allows, and
+verification answers in seconds to minutes. Every rule in `.claude/rules/` serves that loop.
+
 ## Key Technologies
 
 {{comma-separated list of languages, frameworks, and key tools}}

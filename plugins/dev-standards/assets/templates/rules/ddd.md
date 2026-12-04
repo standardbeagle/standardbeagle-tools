@@ -5,6 +5,17 @@ description: Domain-Driven Design — ubiquitous language, bounded contexts, agg
 
 # Domain-Driven Design Standards
 
+Domain-driven design is the base of these standards, and its purpose here is a short **spec → implement →
+verify loop**:
+
+- **The domain model is the spec's vocabulary.** Rules in the spec are written in the ubiquitous language,
+  so the implementer names code after them and the tests read as the rules they prove.
+- **Invariants live where they cannot be broken.** An aggregate that refuses an invalid state in its
+  constructor or command, a value object that cannot hold a bad value, a constraint in the store: each
+  makes a rule provable, so it needs no test (see `testing.md`, "provable beats testable").
+- **Bounded contexts bound the loop.** A change inside one context is specified, built and verified
+  inside it; a contract between contexts is the only thing both sides test.
+
 ## Ubiquitous Language
 
 Every bounded context has ONE language shared by code, documentation, and conversation.

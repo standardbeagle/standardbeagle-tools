@@ -130,9 +130,12 @@ Then [edge handling].
 ### Test Mapping
 | Criterion | Test Type | Test Location |
 |-----------|-----------|---------------|
-| AC-1 | e2e | [to be filled during implementation] |
-| AC-2 | integration | [to be filled during implementation] |
-| AC-3 | unit | [to be filled during implementation] |
+| AC-1 | provable (type, constraint, declarative rule): no test | [to be filled during implementation] |
+| AC-2 | unit | [to be filled during implementation] |
+| AC-3 | end to end, no browser (API as each role) | [to be filled during implementation] |
+| AC-4 | browser (a result only the browser shows) | [to be filled during implementation] |
+
+Pick the cheapest kind that can fail for the right reason (see `.claude/rules/testing.md`).
 ```
 
 ## Step 6 -- Validate the Story

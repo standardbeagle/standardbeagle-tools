@@ -171,14 +171,17 @@ Test the function end-to-end with simulated events.
 - Test with sample events that match the trigger format
 - Verify cold start and warm start behavior
 
-## Step 7 -- Write E2E Tests
+## Step 7 -- End-to-End Check
 
-Add end-to-end tests using `{{e2e_framework}}` that validate the function in a deployed or staging environment:
+The function's logic and error handling are proven by the unit and local tests above. Add one
+end-to-end check using `{{e2e_framework}}` in a deployed or staging environment for what only the real
+platform shows (the trigger's wiring, permissions, the downstream event arriving), taking as many
+independent results from that one invocation as it gives:
 
 - Trigger the function through its actual trigger (HTTP request, queue message, etc.)
-- Verify the expected outcome (response, database change, downstream event)
-- Test with realistic data volumes and formats
-- Verify error handling produces the expected dead-letter or error response
+- Verify the outcome (response, database change, downstream event) and the dead-letter path in the same
+  setup where the platform allows
+- Do not repeat in the deployed environment the cases the local tests already prove
 
 ## Step 8 -- Deployment Configuration
 
@@ -204,7 +207,7 @@ Before considering the function complete:
 - [ ] Idempotency is handled (safe to re-invoke with the same event)
 - [ ] Unit tests cover all business logic branches without mocks
 - [ ] Integration tests verify the handler with realistic event payloads
-- [ ] E2E tests verify the function works through its actual trigger
+- [ ] One end-to-end check proves the trigger wiring and outcome on the real platform
 - [ ] Deployment config has least-privilege permissions
 - [ ] Memory, timeout, and concurrency are configured appropriately
 - [ ] No debug statements, no commented-out code, no placeholder data in tests
