@@ -205,7 +205,7 @@ Define the testing approach for this domain:
 
 ### End-to-End Tests
 - Domain rules and refusals through the API as each role (no browser; grind the cases here)
-- A few long browser journeys through the core happy paths at highest fidelity
+- A few dense browser tests for results only the browser gives, each started by a setup function
 ```
 
 ## Step 8 -- Output Files

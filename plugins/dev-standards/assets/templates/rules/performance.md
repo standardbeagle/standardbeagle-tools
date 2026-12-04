@@ -30,13 +30,17 @@ Evaluate code with deterministic, procedural tooling as early and as much as pos
 
 ## 3. Fast and extensive testing — by design, not by budget
 
-Test extensively *and* fast by putting each check in the cheapest kind of test that can fail for the right reason.
+Test extensively *and* fast by putting each check in the cheapest kind of test that can fail for the right reason: unit tests for pure logic, end to end without a browser for rules and permissions, and a few dense browser tests for results only the browser can give. Mock only at system boundaries; replay external APIs. A slice validates with the SCOPED tests it touches, provided the full suite is a hard gate before release.
 
-- **Provable first**: what a type, a constraint or a declarative rule makes impossible needs no test. Pure functions with a thin effect shell make the rest testable without mocks.
-- **Each kind plays to its strength**: unit (milliseconds, pure logic, thousands of cases) → end to end without a browser (rules, permissions, refusals through the real stack, as each role) → a few long browser journeys (whole happy paths, JS-heavy interactions). Edge cases grind below the browser.
-- **Isolation for speed**: mock only at system boundaries; replay proxies for external APIs. Shared read-only seed data, and helpers that arrange a case in one call, isolated enough to run in parallel with no per-test reset. Never set up data through the browser.
-- **Speed-gated scope**: a subtask/slice validates with the SCOPED tests it touches — it does NOT run the whole suite — *provided* the full suite runs as a hard release gate before production.
-- **A slow test is a design problem**: compare it with what the binding resource (usually the browser and memory, rarely the database) can do; ten times below that means a per-test cost to remove (resets, UI setup, sign-ins, serial runs). Never tune around it, skip it, or restate a time budget from a measured wall.
+To make a suite faster, in this order:
+
+1. **Optimize the application.** A slow test is often a slow product.
+2. **Change the test strategy:** many parallel tests with optimized setup (a shared read-only seed, one-call setup helpers, isolation instead of resets), each taking as many independent results from its setup as it can.
+3. **Drop low-information and redundant tests.**
+4. **Redesign the application so the test is pointless:** make the wrong state unrepresentable (a type, a constraint, a declarative rule).
+5. **Move cases to cheaper kinds:** replace several browser tests with one browser test plus integration and unit tests.
+
+Compare a missed number with what the binding resource (usually the browser and memory) can do before tuning; never skip a slow test or restate a time budget from a measured wall.
 
 **These are process standards, not product requirements.** Do not copy them into a product spec as rules whose overrun is a defect (a suite time budget, a runner, a test count). A spec states which kind of test proves each rule and the design that keeps the suite fast; how fast is the team's concern. Turning process standards into spec rules has made projects take several times longer than they should.
 

@@ -132,7 +132,7 @@ First, what the design makes impossible (types, constraints, declarative rules):
 |------|-------------|----------|
 | Unit | Pure logic, validation, transformations | Direct function calls, no mocks, many cases |
 | End to end, no browser | Rules, permissions, refusals, data access | Real stack through the API as each role, replay proxies for external APIs |
-| Browser journey | Headline happy paths, JS-heavy interactions | A few long journeys; data arranged by helpers, never through the UI |
+| Browser | Results only the browser gives: JS-heavy interactions, rendering | A few dense tests; custom setup functions arrange data and sign in, never the UI |
 | Visual check | The screen matches its design | Once per screen |
 
 Name the shared seed and the test helpers. State speed as a design (shared seed, helpers, parallel),

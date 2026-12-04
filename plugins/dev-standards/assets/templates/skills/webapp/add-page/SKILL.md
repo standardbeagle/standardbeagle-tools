@@ -119,15 +119,15 @@ Test the page component's rendering behavior:
 - Assert on user-visible output, not implementation details
 - Test responsive behavior if the page adapts to viewport size
 
-## Step 7 -- Add the Page to a Browser Journey
+## Step 7 -- Browser Checks for the Page
 
-Browser tests are few and long. Add this page's happy path as steps in the existing journey that
-reaches it (or start a new journey only if this page opens a new headline journey), using
-`{{e2e_framework}}`:
+Browser tests are few and dense. Add the page's browser-only results (its JS-heavy interactions:
+inline editing, drag, filters that run in the browser, what it renders from the data) to an existing
+`{{e2e_framework}}` browser test whose setup reaches this page, or write one with its own setup function:
 
-- Reach the page the way a person does (link, menu) and verify it shows the right content
-- Exercise its JS-heavy interactions (inline editing, drag, filters that run in the browser)
-- Arrange the data the journey needs with test helpers (API or SQL), never through the UI; sign in by token
+- The setup function arranges the data (API or SQL), signs in by token and opens the page directly;
+  the test does not click its way there
+- Check as many independent results as that setup allows
 
 Empty sets, unauthorized access and deep links are proven below the browser: component tests for the
 empty state, API tests per role for access, a route test for deep links.
@@ -144,6 +144,6 @@ Before considering the page complete:
 - [ ] Authentication and authorization are applied if required
 - [ ] Unit tests cover all pure display logic without mocks
 - [ ] Component tests verify rendering in each state
-- [ ] A browser journey passes through this page's primary flow
+- [ ] A browser test checks this page's browser-only results
 - [ ] Accessibility basics are met (semantic HTML, ARIA, keyboard nav)
 - [ ] No debug statements, no commented-out code, no placeholder data in tests

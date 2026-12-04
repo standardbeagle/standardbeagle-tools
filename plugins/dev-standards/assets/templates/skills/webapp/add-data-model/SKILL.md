@@ -166,8 +166,8 @@ Test the repository against a real (test) database.
 
 If the entity is exposed through an API, prove create, read, update and delete end to end through the
 API as each role that may (and may not) do them; that is fast enough to cover every case. If it is also
-exposed in the UI, add its happy path as steps in an existing `{{e2e_framework}}` browser journey; do not
-write a browser test per operation.
+exposed in the UI, add only its browser-only results to an existing `{{e2e_framework}}` browser test whose
+setup reaches them; do not write a browser test per operation.
 
 ## Step 8 -- Integration Checklist
 
@@ -183,6 +183,6 @@ Before considering the entity complete:
 - [ ] Business rules (state transitions, computed fields) are in pure functions
 - [ ] Unit tests cover all validation rules and business logic without mocks
 - [ ] Integration tests verify repository operations against a real database
-- [ ] CRUD is proven through the API per role; a browser journey covers the UI happy path if there is one
+- [ ] CRUD is proven through the API per role; a browser test checks its browser-only results if it has a UI
 - [ ] Timestamps, audit fields, and soft-delete follow project conventions
 - [ ] No debug statements, no commented-out code, no placeholder data in tests

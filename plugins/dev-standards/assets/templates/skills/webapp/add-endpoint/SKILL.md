@@ -126,9 +126,9 @@ Test the endpoint through the HTTP layer, verifying:
 ## Step 6 -- End-to-End Coverage
 
 An endpoint's rules are proven end to end without a browser: the integration tests above call it through
-the real stack as each role, and grind through its cases. Add a browser step only if a user-facing
-journey newly reaches this endpoint, and then as a step in an existing `{{e2e_framework}}` journey, not
-a new browser test. Error states the user sees are covered by component tests.
+the real stack as each role, and grind through its cases. Add a browser check only if the browser shows a
+result of this endpoint no other test proves, and then in an existing `{{e2e_framework}}` browser test,
+not a new one. Error states the user sees are covered by component tests.
 
 ## Step 7 -- Integration Checklist
 
@@ -141,6 +141,6 @@ Before considering the endpoint complete:
 - [ ] Auth checks are applied consistently with existing endpoints
 - [ ] Unit tests cover all business logic branches without mocks
 - [ ] Integration tests cover HTTP behavior (status codes, response shapes, auth)
-- [ ] Every rule is proven through the API as each role; a browser journey reaches it if a user flow does
+- [ ] Every rule is proven through the API as each role; a browser check only for a result only the browser shows
 - [ ] Error responses follow the project's existing error format
 - [ ] No debug statements, no commented-out code, no placeholder data in tests

@@ -18,32 +18,32 @@ Before writing any code:
 4. Identify which layers this slice touches (validation, logic, data, API, UI)
 5. Verify the feature is small enough for one vertical slice (if not, split first)
 
-## Step 1 -- Extend or Write the Journey Test (RED)
+## Step 1 -- Extend or Write the Browser Test (RED)
 
-The slice's user journey is proven by one browser (or full-stack) journey test at the highest fidelity.
-Browser journeys are few and long, so first look for an existing journey this slice extends; add its
-steps there. Write a new journey only for a new headline journey.
+Browser tests are few and dense, and check only results the browser alone can give. If the slice has
+such results, first look for an existing browser test whose setup already reaches that state and add
+the checks there; write a new browser test only for a state no existing setup reaches. If the slice has
+no browser-only result, skip to Step 2: its full-stack proof is an API or CLI test.
 
-### Journey Test Rules
+### Browser Test Rules
 
-- Real UI (if applicable), real backend, real database; external APIs replay
-- Supporting data is arranged by test helpers (API or SQL), never by clicking through the app; sign in
-  by token except in the test of sign-in itself
-- The happy path only: rules, validations and edge cases are proven below the browser (Step 3)
-- Run it — the new steps MUST FAIL (RED) because the feature doesn't exist yet
+- Real UI, real backend, real database; external APIs replay
+- A custom setup function arranges data (API or SQL) and signs in by token, except in the test of
+  sign-in itself, so the test starts at the state it checks instead of clicking its way there
+- Check as many independent browser-only results as the setup allows; rules, validations and edge cases
+  are proven below the browser (Step 3)
+- Run it — the new checks MUST FAIL (RED) because the feature doesn't exist yet
 
 ```
-# Example: "User can create a post", added to the authoring journey
-  ...
-  navigate to /posts/new
-  fill in title and body
-  click submit
-  assert the new post appears in the list
+# Example: "User can reorder posts by drag", added to the post-list browser test
+  setup: seed_posts(account, 3); sign_in_by_token(editor); open /posts
+  drag post 3 above post 1
+  assert the list shows 3, 1, 2 and the order survives a reload
 ```
 
 Run with: `{{e2e_framework}}`
 
-Commit: `RED: Journey steps for [feature]`
+Commit: `RED: Browser checks for [feature]`
 
 ## Step 2 -- Identify the Thinnest Slice
 
@@ -106,16 +106,16 @@ Commit: `REFACTOR: [what changed]`
 
 Move to the next behavior. Continue until all behaviors are GREEN.
 
-## Step 4 -- Verify the Journey Test (GREEN)
+## Step 4 -- Verify the Browser Test (GREEN)
 
-The journey steps from Step 1 should now pass. If not:
+The browser checks from Step 1 (if any) should now pass. If not:
 
-1. Identify what's missing (the journey test tells you)
+1. Identify what's missing (the failing check tells you)
 2. Write a RED test for the missing behavior
 3. Implement GREEN
-4. Repeat until the journey test is GREEN
+4. Repeat until the browser test is GREEN
 
-Commit: `GREEN: Journey passes — [feature] complete`
+Commit: `GREEN: Browser checks pass — [feature] complete`
 
 ## Step 5 -- Edge Cases and Error Paths
 
@@ -155,7 +155,7 @@ If distribution is off, add tests for the underrepresented tier.
 
 Before considering the slice complete:
 
-- [ ] Journey test passes at full fidelity
+- [ ] Browser checks (if any) pass at full fidelity
 - [ ] Every test was seen RED before GREEN
 - [ ] All tests pass (unit + integration + e2e)
 - [ ] Test distribution is on target
@@ -170,7 +170,7 @@ Before considering the slice complete:
 
 - Writing all tests first, then all implementation (batch TDD is not TDD)
 - Building every model, then every API, then every UI with nothing proven until the end (unproven speculative layers)
-- Grinding cases through the browser (every validation, every grid configuration)
+- Grinding cases through the browser (every validation, every grid configuration), or clicking through the UI to reach a state a setup function could build
 - Setting up test data by clicking through the UI
 - Skipping RED verification ("I know the test will fail")
 - Writing more than minimum GREEN ("while I'm here...")
