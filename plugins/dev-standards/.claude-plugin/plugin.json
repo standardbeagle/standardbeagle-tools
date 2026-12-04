@@ -1,6 +1,6 @@
 {
   "name": "dev-standards",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "description": "Domain-driven development standards focused on a fast spec → implement → verify loop: contextually-loaded rules, language-scoped guidelines, and project-type skill templates.",
   "author": {
     "name": "Standard Beagle",

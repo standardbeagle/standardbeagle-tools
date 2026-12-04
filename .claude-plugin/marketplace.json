@@ -362,7 +362,7 @@
       "name": "dev-standards",
       "source": "./plugins/dev-standards",
       "description": "Domain-driven development standards focused on a fast spec → implement → verify loop: contextually-loaded rules, language-scoped guidelines, and project-type skill templates.",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "author": {
         "name": "Standard Beagle",
         "url": "https://github.com/standardbeagle"
