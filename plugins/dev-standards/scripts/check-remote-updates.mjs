@@ -107,6 +107,13 @@ async function main() {
     `natural stopping point (before starting new work, after a green commit), pull/merge ` +
     `remote changes to avoid drift and painful conflicts.`;
 
+  // Say it once per state: the same drift repeated every few minutes is noise the
+  // user scrolls past (it filled agent panes, 2026-12-16). A new commit upstream
+  // changes the text, so it is said again; SessionStart always says it.
+  const said = join(root, '.git', 'dev-standards-remote-said');
+  if (!force && safeRead(said) === nudge) return;
+  safeWrite(said, nudge);
+
   if (event === 'Stop') {
     emit({ systemMessage: nudge });
   } else {
