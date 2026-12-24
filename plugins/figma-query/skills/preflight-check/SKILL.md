@@ -163,7 +163,7 @@ Local Environment:
 Critical Issues (3):
 1. Figma access token not set
    Fix: Run /setup-figma to configure token
-   Or: Set FIGMA_ACCESS_TOKEN environment variable
+   Or: Store it as FIGMA_ACCESS_TOKEN in your secret manager, and start figma-query through it
 
 2. Cannot reach Figma API
    Possible causes:
@@ -181,15 +181,9 @@ Cannot proceed with extraction.
 
 ### Issue: Token Invalid
 ```bash
-# Fix: Update token in SLOP config
-# ~/.config/slop-mcp/config.kdl
-mcp "figma-query" {
-    env {
-        FIGMA_ACCESS_TOKEN "YOUR_NEW_TOKEN"
-    }
-}
-
-# Then restart MCP server
+# Fix: replace FIGMA_ACCESS_TOKEN in your secret manager (BeagleTerm: Settings > Secrets), not in a config file,
+# then restart the MCP server. It should be started through the secret manager:
+bctl secret run FIGMA_ACCESS_TOKEN -- npx -y @standardbeagle/figma-query@latest
 ```
 
 ### Issue: File Not Found
