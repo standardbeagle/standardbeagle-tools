@@ -16,18 +16,22 @@ disable-model-invocation: true
 
 **REQUIRED:** 首先確認用戶已配置 Figma 訪問令牌。
 
-詢問用戶是否已設置 `FIGMA_ACCESS_TOKEN` 環境變量。若未設置，指引：
+令牌應存於密鑰管理器，僅交予 figma-query 一程。勿寫入 `~/.bashrc`、`~/.zshrc`：寫入則每一終端、每一 agent 皆持之。勿請用戶貼令牌於對話。
+
+核查是否已存（僅問有無，不顯其值）：
+```bash
+bctl secret has FIGMA_ACCESS_TOKEN && echo stored   # BeagleTerm
+[ -n "$FIGMA_ACCESS_TOKEN" ] && echo set            # 其他環境
+```
+
+若未存，指引用戶自行：
 
 1. 訪問 https://www.figma.com/developers/api#authentication
 2. 點擊「Get personal access token」
 3. 複製令牌
-4. 添加至 shell 配置文件（`~/.bashrc`、`~/.zshrc`）：
-   ```bash
-   export FIGMA_ACCESS_TOKEN="your-token-here"
-   ```
-5. 重啟終端或執行 `source ~/.bashrc`（或 `~/.zshrc`）
-
-核查令牌已設置：`echo $FIGMA_ACCESS_TOKEN`
+4. 存之：
+   - **BeagleTerm**：Settings > Secrets，名 `FIGMA_ACCESS_TOKEN`，delivery 選 on-request
+   - **其他**：任一能以環境變量啟動命令之密鑰管理器（如 1Password 之 `op run`）
 
 ### Step 2: Install MCP Server
 
@@ -38,15 +42,14 @@ disable-model-invocation: true
 mcp__plugin_slop-mcp_slop-mcp__get_metadata
 ```
 
-若 slop-mcp 可用，以 SLOP 註冊 figma-query：
+若 slop-mcp 可用，以 SLOP 註冊 figma-query。令牌由 `bctl secret run` 於啟動時交予該程（用其他密鑰管理器者，代以其命令）：
 ```
 mcp__plugin_slop-mcp_slop-mcp__manage_mcps
 action: register
 name: figma-query
 type: command
-command: npx
-args: ["-y", "@standardbeagle/figma-query@latest"]
-env: {FIGMA_ACCESS_TOKEN: "${FIGMA_ACCESS_TOKEN}"}
+command: bctl
+args: ["secret", "run", "FIGMA_ACCESS_TOKEN", "--", "npx", "-y", "@standardbeagle/figma-query@latest"]
 scope: user
 ```
 
@@ -54,7 +57,7 @@ scope: user
 
 若 slop-mcp 工具調用失敗（工具未找到），回退至直接 Claude MCP 安裝：
 ```bash
-claude mcp add figma-query --command "npx" --args "-y @standardbeagle/figma-query@latest" --env "FIGMA_ACCESS_TOKEN=${FIGMA_ACCESS_TOKEN}"
+claude mcp add figma-query -- bctl secret run FIGMA_ACCESS_TOKEN -- npx -y @standardbeagle/figma-query@latest
 ```
 
 ### Step 3: Verify Setup
@@ -107,19 +110,18 @@ topic: status
 
 ### Token Not Found
 
-協助用戶核查令牌：
+核查令牌之有無（勿 `echo` 其值，對話記錄將永存之）：
 ```bash
-echo $FIGMA_ACCESS_TOKEN
-# Should show their token (figd_...)
+bctl secret has FIGMA_ACCESS_TOKEN && echo stored
 ```
 
-若未設置，指引添加至 shell 配置文件並重啟終端。
+若未存，見 Step 1。
 
 ### Server Not Responding
 
 直接測試服務器：
 ```bash
-npx @standardbeagle/figma-query info
+bctl secret run FIGMA_ACCESS_TOKEN -- npx @standardbeagle/figma-query info
 ```
 
 若使用 SLOP，檢查服務器狀態：

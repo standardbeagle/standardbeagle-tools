@@ -302,7 +302,7 @@
       "name": "figma-query",
       "source": "./plugins/figma-query",
       "description": "Token-efficient Figma integration with query-based data shaping, image export, design tokens, and adversarial design library extraction. Build production-ready component libraries with exact CSS, assets, HTML mockups, and comprehensive documentation using the Ralph Wiggum quality loop.",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "author": {
         "name": "Standard Beagle",
         "url": "https://github.com/standardbeagle"

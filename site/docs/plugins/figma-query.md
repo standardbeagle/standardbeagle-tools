@@ -152,29 +152,30 @@ extracted-design/
 
 ### Environment Variables
 
-```bash
-# Figma access token
-export FIGMA_ACCESS_TOKEN="your-token"
+figma-query reads its access token from `FIGMA_ACCESS_TOKEN`. Keep the token in a secret manager and hand it to this one
+server when it starts. A token exported in `~/.bashrc` or `~/.zshrc` reaches every program and agent you run.
 
+```bash
 # Default output directory
 export FIGMA_OUTPUT_DIR="./design-system"
 ```
 
 ### MCP Configuration
 
+With the token stored in BeagleTerm (Settings > Secrets, delivery "on request"):
+
 ```json
 {
   "mcpServers": {
     "figma-query": {
-      "command": "npx",
-      "args": ["-y", "figma-query-mcp@latest"],
-      "env": {
-        "FIGMA_ACCESS_TOKEN": "${FIGMA_ACCESS_TOKEN}"
-      }
+      "command": "bctl",
+      "args": ["secret", "run", "FIGMA_ACCESS_TOKEN", "--", "npx", "-y", "@standardbeagle/figma-query@latest"]
     }
   }
 }
 ```
+
+Any other secret manager that starts a command with a variable set works the same way, for example `op run` from 1Password.
 
 ## State Tracking
 
@@ -220,11 +221,11 @@ The adversarial verification process checks:
 ### Figma API Errors
 
 ```bash
-# Verify token is valid
-curl -H "X-Figma-Token: $FIGMA_ACCESS_TOKEN" https://api.figma.com/v1/me
+# Verify token is valid (single quotes: the variable is read inside the command that holds it)
+bctl secret run FIGMA_ACCESS_TOKEN -- sh -c 'curl -H "X-Figma-Token: $FIGMA_ACCESS_TOKEN" https://api.figma.com/v1/me'
 
 # Check file access
-curl -H "X-Figma-Token: $FIGMA_ACCESS_TOKEN" https://api.figma.com/v1/files/FILE_KEY
+bctl secret run FIGMA_ACCESS_TOKEN -- sh -c 'curl -H "X-Figma-Token: $FIGMA_ACCESS_TOKEN" https://api.figma.com/v1/files/FILE_KEY'
 ```
 
 ### Incomplete Extraction
